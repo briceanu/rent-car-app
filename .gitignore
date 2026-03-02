@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Environment files
+.env
+.env.local
+.env.production
+
+# Node
+node_modules/
+frontend/dist/
+
+# IDE
+.vscode/
+.idea/
+
+# Alembic (keep versions but ignore pyc)
+backend/alembic/versions/__pycache__/
+
+# Claude agent memory (internal tooling)
+.claude/
