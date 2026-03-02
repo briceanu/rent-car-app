@@ -1,0 +1,62 @@
+services:
+  postgres:
+    image: postgres
+    container_name: postgres-rent-car
+    ports:
+      - 5433:5432
+    environment:
+      POSTGRES_USER: ${PG_USER}
+      POSTGRES_PASSWORD: ${PG_PASSWORD}
+      POSTGRES_DB: ${PG_DB}
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    restart: unless-stopped
+
+  redis:
+    container_name: redis_rent
+    image: redis
+    ports:
+      - 6379:6379
+    restart: always
+
+  fastapi:
+    container_name: fastapi_rent_app
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: sh -c "uv run uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"
+    restart: unless-stopped
+    ports:
+      - 8000:8000
+    volumes:
+      - .:/app
+      - fastapi_venv:/app/.venv
+    depends_on:
+      - postgres
+      - redis
+    environment:
+      DATABASE_URL: "postgresql+asyncpg://${PG_USER}:${PG_PASSWORD}@${PG_HOST}:${PG_PORT}/${PG_DB}"
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+
+  celery:
+    container_name: celery_rent_app
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: sh -c "uv run celery -A app.celery_tasks worker --loglevel=info"
+    restart: unless-stopped
+    volumes:
+      - .:/app
+      - celery_venv:/app/.venv
+    depends_on:
+      - redis
+    environment:
+      REDIS_URL: redis://redis:6379/2
+
+volumes:
+  postgres_data:
+  fastapi_venv:
+  celery_venv:
+
+

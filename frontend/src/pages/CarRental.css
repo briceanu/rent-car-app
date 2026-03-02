@@ -1,0 +1,142 @@
+.carrental-page {
+    padding-bottom: 4rem;
+}
+
+/* Hero */
+.carrental-hero {
+    /* background:
+        linear-gradient(135deg, rgba(26, 82, 202, 0.55), rgba(10, 30, 80, 0.7)); */
+    background-size: cover;
+    background-position: center;
+    text-align: center;
+    max-width: var(--max-width, 1200px);
+    margin: 0 auto;
+    border-radius: var(--border-radius, 12px);
+}
+
+/* .container {
+    ;
+} */
+
+.carrental-hero__title {
+    display: flex;
+    font-size: 2.75rem;
+    font-weight: 800;
+    color: rgb(27, 23, 23);
+    margin: 0;
+    align-items: flex-start;
+}
+
+/* About */
+.carrental-about {
+    padding: 3rem 0 0;
+}
+
+.carrental-about__img {
+    width: 100%;
+    max-height: 380px;
+    object-fit: cover;
+    border-radius: var(--border-radius, 12px);
+    display: block;
+    margin-bottom: 2.5rem;
+    box-shadow: var(--shadow-lg, 0 8px 32px rgba(0, 0, 0, 0.12));
+}
+
+.carrental-about__title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+}
+
+.carrental-about__desc {
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+    line-height: 1.8;
+    max-width: 820px;
+}
+
+/* Stats section */
+.carrental-stats {
+    padding: 3rem 0;
+    /* background: var(--bg-secondary, #f8f9fa); */
+    /* background-image: url(//images.ctfassets.net/wmdwnw6l5vg5/7rWkwbewlOjxuIU6TDjtvE/4ce8c9ed82de094ba9e083e52b6316f1/car-hire-by-duration-cover.jpg); */
+
+}
+
+.carrental-stats__row {
+    display: flex;
+    flex-direction: row;
+    gap: 2rem;
+}
+
+.carrental-stats__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    flex: 1;
+    gap: 0.75rem;
+    padding: 1.5rem;
+    background: var(--bg-primary, #fff);
+    border-radius: var(--border-radius, 12px);
+    box-shadow: var(--shadow-sm);
+}
+
+.carrental-stats__icon {
+    font-size: 2.25rem;
+    color: var(--primary-color, #2563eb);
+    flex-shrink: 0;
+}
+
+.carrental-stats__item p {
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    font-weight: 500;
+    line-height: 1.5;
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+    .carrental-stats__row {
+        flex-direction: column;
+    }
+}
+
+/* Rental duration section */
+.carrental-rental {
+    padding: 4rem 0;
+}
+
+.carrental-rental__inner {
+    display: flex;
+    flex-direction: row;
+    gap: 2rem;
+}
+
+.carrental-rental__title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 1.25rem;
+}
+
+.carrental-rental__text p {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    line-height: 1.8;
+    margin-bottom: 1rem;
+}
+
+.carrental-rental__text p:last-child {
+    margin-bottom: 0;
+}
+
+.carrental-rental__img {
+    width: 100%;
+    max-height: 420px;
+    object-fit: cover;
+    border-radius: var(--border-radius, 12px);
+    box-shadow: var(--shadow-lg, 0 8px 32px rgba(0, 0, 0, 0.12));
+    display: block;
+}
